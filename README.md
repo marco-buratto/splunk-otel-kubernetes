@@ -1,7 +1,13 @@
 # Instrument Kubernetes Deployments with Splunk Observability agent
 
 By deploying the Splunk Open Telemetry Collectorr ("agent") with zero-code instrumentation, you can instrument applications and send data to Splunk Observability Cloud, without editing your application’s code, by adding an annotation to the application object YAML definition file.
+
 Zero-code instrumentation for Kubernetes can detect and configure the following applications and language runtimes: Java, Python, Node.js, .Net.
+
+The following setup requires that:
+* Splunk Open Telemetry Collector is already installed at cluster-level (splunk-otel namespace).
+* Kubernetes must be able to pull images from ghcr.io, pkg-containers.githubusercontent.com, *.githubusercontent.com.
+
 
 ## Annotate
 The annotation you set depends on the language runtime you’re using.
