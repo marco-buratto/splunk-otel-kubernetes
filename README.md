@@ -1,12 +1,12 @@
-# Instrument Kubernetes Deployments with Splunk Observability agent
+# Instrument Kubernetes Deployments for Splunk Observability Cloud
 
-By deploying the Splunk Open Telemetry Collectorr ("agent") with zero-code instrumentation, you can instrument applications and send data to Splunk Observability Cloud, without editing your application’s code, by adding an annotation to the application object YAML definition file.
+You can instrument applications and send observability data to Splunk Observability Cloud - without editing your application’s code - by adding an annotation to the application object YAML definition file.
 
-Zero-code instrumentation for Kubernetes can detect and configure the following applications and language runtimes: Java, Python, Node.js, .Net.
+Splunk Open Telemetry Collector ("agent") Zero-code instrumentation for Kubernetes can detect and configure the following applications and language runtimes: Java, Python, Node.js, .Net.
 
 The following setup requires that:
-* Splunk Open Telemetry Collector is already installed at cluster-level (splunk-otel namespace).
-* Kubernetes must be able to pull images from ghcr.io, pkg-containers.githubusercontent.com, *.githubusercontent.com.
+* Splunk Open Telemetry Collector is already installed at cluster-level (_splunk-otel namespace_).
+* Kubernetes cluster must be able to pull images from _ghcr.io_, _pkg-containers.githubusercontent.com_, _*.githubusercontent.com_.
 
 
 ## Annotate
@@ -15,7 +15,7 @@ The annotation you set depends on the language runtime you’re using.
 
 **Java**
 
-Add the following lines to the YAML file that builds the Kubernetes Deployment:
+For all your Kubernetes Deployments, add the following lines to the YAML file that builds the Deployment:
 
     spec:
       template:
@@ -44,7 +44,7 @@ For example:
           - name: my-java-app-container-name
             image: my-java-app:latest
 
-By default, zero-code instrumentation instruments the first container in the Kubernetes pod spec.
+By default, zero-code instrumentation instruments the first container in the Kubernetes POD spec.
 You can specify multiple containers to instrument by adding an annotation.
 
 The following example instruments Java applications running in the myapp and myapp2 containers:
@@ -64,7 +64,7 @@ The following example instruments Java applications running in the myapp and mya
 
 **Python**
 
-Add the following lines to the YAML file that builds the Kubernetes Deployment:
+For all your Kubernetes Deployments, add the following lines to the YAML file that builds the Deployment:
 
     spec:
       template:
@@ -113,7 +113,7 @@ The following example instruments Python applications running in the myapp and m
 
 **Node.js**
 
-Add the following lines to the YAML file that builds the Kubernetes Deployment:
+For all your Kubernetes Deployments, add the following lines to the YAML file that builds the Deployment:
 
     spec:
       template:
@@ -246,6 +246,10 @@ The following example instruments Java applications in myapp and myapp2, and Nod
 ## Memory limits
 If a memory limit is set for Deployment's PODS, it should be increased by 256MB if you notice many Out of memory kill actions in the logs.
 
+    pod/splunk-otel-collector-k8s-cluster-receiver-597466cc-4g5jw   0/1     OOMKilled
+    pod/splunk-otel-collector-k8s-cluster-receiver-597466cc-vg8gz   0/1     OOMKilled
+
+
 
 ## Verify the instrumentation
 
@@ -305,7 +309,7 @@ For example:
       Normal  Started    18m   kubelet            Started container spring-boot-rest-api
 
 
-## Remove "log" warnings on pod logs
+## Remove "log" warnings on POD logs
 
 If you notice many of the following *Failed to export logs* warnings, please note that this is not an issue: logs exporter is not yet set and the instrumented interpreter does not know where to send logs.
 
@@ -331,5 +335,10 @@ To temporarily suppress all the warnings please set the _OTEL_LOGS_EXPORTER_ env
 
 ## View results at Splunk Observability APM
 
-Plase ask for Splunk Observability Cloud Web interface access to the Splunk Team.
+Please ask for Splunk Observability Cloud Web interface access to the Splunk Team.
 
+
+
+## Reference
+
+> https://github.com/marco-buratto/splunk-otel-kubernetes
