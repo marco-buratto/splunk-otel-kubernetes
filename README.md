@@ -1,4 +1,4 @@
-# Instrument Kubernetes Deployments for Splunk Observability Cloud
+# Instrument Kubernetes Deployments for Splunk Observability Cloud - v.2.0
 
 You can instrument applications and send observability data to Splunk Observability Cloud - without editing your application’s code - by adding an annotation to the application object YAML definition file.
 
@@ -35,7 +35,7 @@ For all your Kubernetes Deployments, add the following lines to the YAML file th
 
 Where *APPLICATION_DISPLAYED_NAME* is in the form *AZR_APPNAME*.
 
-[For Splunk Administrators only] For this setup to work, Splunk Observability APM Services & Traces -> Group applications based on APM indexed tag -> must be set to: "parent-application-name" (indexed)
+[For Splunk Administrators] For this setup to work, Splunk Observability APM Services & Traces -> Group applications based on APM indexed tag -> must be set to: "parent-application-name" (indexed)
 
 For example:
 
@@ -60,7 +60,7 @@ For example:
 By default, zero-code instrumentation instruments the first container in the Kubernetes POD spec.
 You can specify multiple containers to instrument by adding an annotation.
 
-The following example instruments Java applications running in the myapp and myapp2 containers:
+The following example instruments Java applications running in the my-service-1 and my-service-2 containers:
 
     apiVersion: apps/v1
     kind: Deployment
@@ -108,6 +108,8 @@ For all your Kubernetes Deployments, add the following lines to the YAML file th
 
 Where *APPLICATION_DISPLAYED_NAME* is in the form *AZR_APPNAME*.
 
+[For Splunk Administrators] For this setup to work, Splunk Observability APM Services & Traces -> Group applications based on APM indexed tag -> must be set to: "parent-application-name" (indexed)
+
 For example:
 
     apiVersion: apps/v1
@@ -131,7 +133,7 @@ For example:
 By default, zero-code instrumentation instruments the first container in the Kubernetes pod spec.
 You can specify multiple containers to instrument by adding an annotation.
 
-The following example instruments Python applications running in the myapp and myapp2 containers:
+The following example instruments Python applications running in the my-service-1 and my-service-2 containers:
 
     apiVersion: apps/v1
     kind: Deployment
@@ -179,6 +181,8 @@ For all your Kubernetes Deployments, add the following lines to the YAML file th
 
 Where *APPLICATION_DISPLAYED_NAME* is in the form *AZR_APPNAME*.
 
+[For Splunk Administrators] For this setup to work, Splunk Observability APM Services & Traces -> Group applications based on APM indexed tag -> must be set to: "parent-application-name" (indexed)
+
 For example:
 
     apiVersion: apps/v1
@@ -202,7 +206,7 @@ For example:
 By default, zero-code instrumentation instruments the first container in the Kubernetes pod spec.
 You can specify multiple containers to instrument by adding an annotation.
 
-The following example instruments Node.js applications running in the myapp and myapp2 containers:
+The following example instruments Node.js applications running in the my-service-1 and my-service-2 containers:
 
     apiVersion: apps/v1
     kind: Deployment
@@ -270,6 +274,8 @@ Or add the following lines to the YAML file that builds the Kubernetes Deploymen
 
 Where *APPLICATION_DISPLAYED_NAME* is in the form *AZR_APPNAME*.
 
+[For Splunk Administrators] For this setup to work, Splunk Observability APM Services & Traces -> Group applications based on APM indexed tag -> must be set to: "parent-application-name" (indexed)
+
 For example:
 
     apiVersion: apps/v1
@@ -294,7 +300,7 @@ For example:
 By default, zero-code instrumentation instruments the first container in the Kubernetes pod spec.
 You can specify multiple containers to instrument by adding an annotation.
 
-The following example instruments .Net applications running in the myapp and myapp2 containers:
+The following example instruments .Net applications running in the my-service-1 and my-service-2 containers:
 
     apiVersion: apps/v1
     kind: Deployment
@@ -330,7 +336,7 @@ Work in progress. https://github.com/open-telemetry/opentelemetry-operator/blob/
 
 You can also instrument multiple containers with specific languages. To do so, specify which languages and containers to instrument.
 
-The following example instruments Java applications in myapp and myapp2, and Node.js applications in myapp3:
+The following example instruments Java applications in my-service-1 and my-service-2, and Node.js applications in my-service-3:
 
     apiVersion: apps/v1
     kind: Deployment
