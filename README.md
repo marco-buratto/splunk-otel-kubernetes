@@ -22,27 +22,40 @@ For all your Kubernetes Deployments, add the following lines to the YAML file th
         metadata:
           annotations:
             instrumentation.opentelemetry.io/inject-java: splunk-otel/splunk-otel-collector
-            resource.opentelemetry.io/service.name: APPLICATION_DISPLAYED_NAME
+
+        [...]
+
+        spec:
+          containers:
+          - name: my-service
+            image: my-service-image
+            env:
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "parent-application-name=APPLICATION_DISPLAYED_NAME"
 
 Where *APPLICATION_DISPLAYED_NAME* is in the form *AZR_APPNAME*.
+
+[For Splunk Administrators only] For this setup to work, Splunk Observability APM Services & Traces -> Group applications based on APM indexed tag -> must be set to: "parent-application-name" (indexed)
 
 For example:
 
     apiVersion: apps/v1
     kind: Deployment
     metadata:
-      name: my-java-app
-      namespace: monitoring
+      name: my-service
+      namespace: my-service-namespace
     spec:
       template:
         metadata:
           annotations:
             instrumentation.opentelemetry.io/inject-java: splunk-otel/splunk-otel-collector
-            resource.opentelemetry.io/service.name: APPLICATION_DISPLAYED_NAME
         spec:
           containers:
-          - name: my-java-app-container-name
-            image: my-java-app:latest
+          - name: my-service
+            image: my-service-image:latest
+            env:
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "parent-application-name=AZR_APPNAME"
 
 By default, zero-code instrumentation instruments the first container in the Kubernetes POD spec.
 You can specify multiple containers to instrument by adding an annotation.
@@ -58,8 +71,19 @@ The following example instruments Java applications running in the myapp and mya
         metadata:
           annotations:
             instrumentation.opentelemetry.io/inject-java: splunk-otel/splunk-otel-collector
-            instrumentation.opentelemetry.io/container-names: "myapp,myapp2"
-            resource.opentelemetry.io/service.name: APPLICATION_DISPLAYED_NAME
+            instrumentation.opentelemetry.io/container-names: "my-service-1,my-service-2"
+        spec:
+          containers:
+          - name: my-service-1
+            image: my-service-1-image:latest
+            env:
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "parent-application-name=AZR_APPNAME"
+          - name: my-service-2
+            image: my-service-2-image:latest
+            env:
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "parent-application-name=AZR_APPNAME"
 
 
 **Python**
@@ -71,7 +95,16 @@ For all your Kubernetes Deployments, add the following lines to the YAML file th
         metadata:
           annotations:
             instrumentation.opentelemetry.io/inject-python: splunk-otel/splunk-otel-collector
-            resource.opentelemetry.io/service.name: APPLICATION_DISPLAYED_NAME
+
+        [...]
+
+        spec:
+          containers:
+          - name: my-service
+            image: my-service-image
+            env:
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "parent-application-name=APPLICATION_DISPLAYED_NAME"
 
 Where *APPLICATION_DISPLAYED_NAME* is in the form *AZR_APPNAME*.
 
@@ -80,18 +113,20 @@ For example:
     apiVersion: apps/v1
     kind: Deployment
     metadata:
-      name: my-python-app
-      namespace: monitoring
+      name: my-service
+      namespace: my-service-namespace
     spec:
       template:
         metadata:
           annotations:
             instrumentation.opentelemetry.io/inject-python: splunk-otel/splunk-otel-collector
-            resource.opentelemetry.io/service.name: APPLICATION_DISPLAYED_NAME
         spec:
           containers:
-          - name: my-python-app-container-name
-            image: my-python-app:latest
+          - name: my-service
+            image: my-service-image:latest
+            env:
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "parent-application-name=AZR_APPNAME"
 
 By default, zero-code instrumentation instruments the first container in the Kubernetes pod spec.
 You can specify multiple containers to instrument by adding an annotation.
@@ -107,8 +142,19 @@ The following example instruments Python applications running in the myapp and m
         metadata:
           annotations:
             instrumentation.opentelemetry.io/inject-python: splunk-otel/splunk-otel-collector
-            instrumentation.opentelemetry.io/container-names: "myapp,myapp2"
-            resource.opentelemetry.io/service.name: APPLICATION_DISPLAYED_NAME
+            instrumentation.opentelemetry.io/container-names: "my-service-1,my-service-2"
+        spec:
+          containers:
+          - name: my-service-1
+            image: my-service-1-image:latest
+            env:
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "parent-application-name=AZR_APPNAME"
+          - name: my-service-2
+            image: my-service-2-image:latest
+            env:
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "parent-application-name=AZR_APPNAME"
 
 
 **Node.js**
@@ -120,7 +166,16 @@ For all your Kubernetes Deployments, add the following lines to the YAML file th
         metadata:
           annotations:
             instrumentation.opentelemetry.io/inject-nodejs: splunk-otel/splunk-otel-collector
-            resource.opentelemetry.io/service.name: APPLICATION_DISPLAYED_NAME
+
+        [...]
+
+        spec:
+          containers:
+          - name: my-service
+            image: my-service-image
+            env:
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "parent-application-name=APPLICATION_DISPLAYED_NAME"
 
 Where *APPLICATION_DISPLAYED_NAME* is in the form *AZR_APPNAME*.
 
@@ -129,18 +184,20 @@ For example:
     apiVersion: apps/v1
     kind: Deployment
     metadata:
-      name: my-nodejs-app
-      namespace: monitoring
+      name: my-service
+      namespace: my-service-namespace
     spec:
       template:
         metadata:
           annotations:
             instrumentation.opentelemetry.io/inject-nodejs: splunk-otel/splunk-otel-collector
-            resource.opentelemetry.io/service.name: APPLICATION_DISPLAYED_NAME
         spec:
           containers:
-          - name: my-nodejs-app-container-name
-            image: my-nodejs-app:latest
+          - name: my-service
+            image: my-service-image:latest
+            env:
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "parent-application-name=AZR_APPNAME"
 
 By default, zero-code instrumentation instruments the first container in the Kubernetes pod spec.
 You can specify multiple containers to instrument by adding an annotation.
@@ -156,8 +213,19 @@ The following example instruments Node.js applications running in the myapp and 
         metadata:
           annotations:
             instrumentation.opentelemetry.io/inject-nodejs: splunk-otel/splunk-otel-collector
-            instrumentation.opentelemetry.io/container-names: "myapp,myapp2"
-            resource.opentelemetry.io/service.name: APPLICATION_DISPLAYED_NAME
+            instrumentation.opentelemetry.io/container-names: "my-service-1,my-service-2"
+        spec:
+          containers:
+          - name: my-service-1
+            image: my-service-1-image:latest
+            env:
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "parent-application-name=AZR_APPNAME"
+          - name: my-service-2
+            image: my-service-2-image:latest
+            env:
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "parent-application-name=AZR_APPNAME"
 
 
 **.Net**
@@ -170,7 +238,16 @@ Add the following lines to the YAML file that builds the Kubernetes Deployment f
           annotations:
             instrumentation.opentelemetry.io/inject-dotnet: splunk-otel/splunk-otel-collector
             instrumentation.opentelemetry.io/otel-dotnet-auto-runtime: "linux-x64"
-            resource.opentelemetry.io/service.name: APPLICATION_DISPLAYED_NAME
+
+        [...]
+
+        spec:
+          containers:
+          - name: my-service
+            image: my-service-image
+            env:
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "parent-application-name=APPLICATION_DISPLAYED_NAME"
 
 Or add the following lines to the YAML file that builds the Kubernetes Deployment for linux-musl-x64 runtime environment:
 
@@ -180,7 +257,16 @@ Or add the following lines to the YAML file that builds the Kubernetes Deploymen
           annotations:
             instrumentation.opentelemetry.io/inject-dotnet: splunk-otel/splunk-otel-collector
             instrumentation.opentelemetry.io/otel-dotnet-auto-runtime: "linux-musl-x64"
-            resource.opentelemetry.io/service.name: APPLICATION_DISPLAYED_NAME
+
+        [...]
+
+        spec:
+          containers:
+          - name: my-service
+            image: my-service-image
+            env:
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "parent-application-name=APPLICATION_DISPLAYED_NAME"
 
 Where *APPLICATION_DISPLAYED_NAME* is in the form *AZR_APPNAME*.
 
@@ -189,19 +275,21 @@ For example:
     apiVersion: apps/v1
     kind: Deployment
     metadata:
-      name: my-dotnet-app
-      namespace: monitoring
+      name: my-service
+      namespace: my-service-namespace
     spec:
       template:
         metadata:
           annotations:
             instrumentation.opentelemetry.io/inject-dotnet: splunk-otel/splunk-otel-collector
             instrumentation.opentelemetry.io/otel-dotnet-auto-runtime: "linux-x64" # use "linux-musl-x64" for applications running in environments based on the musl library.
-            resource.opentelemetry.io/service.name: APPLICATION_DISPLAYED_NAME
         spec:
           containers:
-          - name: my-dotnet-app-container-name
-            image: my-dotnet-app:latest
+          - name: my-service
+            image: my-service-image:latest
+            env:
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "parent-application-name=AZR_APPNAME"
 
 By default, zero-code instrumentation instruments the first container in the Kubernetes pod spec.
 You can specify multiple containers to instrument by adding an annotation.
@@ -218,8 +306,24 @@ The following example instruments .Net applications running in the myapp and mya
           annotations:
             instrumentation.opentelemetry.io/inject-dotnet: splunk-otel/splunk-otel-collector
             instrumentation.opentelemetry.io/otel-dotnet-auto-runtime: "linux-x64" # use "linux-musl-x64" for applications running in environments based on the musl library.
-            instrumentation.opentelemetry.io/container-names: "myapp,myapp2"
-            resource.opentelemetry.io/service.name: APPLICATION_DISPLAYED_NAME
+            instrumentation.opentelemetry.io/container-names: "my-service-1,my-service-2"
+        spec:
+          containers:
+          - name: my-service-1
+            image: my-service-1-image:latest
+            env:
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "parent-application-name=AZR_APPNAME"
+          - name: my-service-2
+            image: my-service-2-image:latest
+            env:
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "parent-application-name=AZR_APPNAME"
+
+
+**Go**
+
+Work in progress. https://github.com/open-telemetry/opentelemetry-operator/blob/main/docs/auto-instrumentation/languages/go.md
 
 
 **Multiple language runtimes**
@@ -237,10 +341,9 @@ The following example instruments Java applications in myapp and myapp2, and Nod
         metadata:
           annotations:
             instrumentation.opentelemetry.io/inject-java: splunk-otel/splunk-otel-collector
-            instrumentation.opentelemetry.io/java-container-names: "myapp,myapp2"
+            instrumentation.opentelemetry.io/java-container-names: "my-service-1,my-service-2"
             instrumentation.opentelemetry.io/inject-nodejs: splunk-otel/splunk-otel-collector
-            instrumentation.opentelemetry.io/python-container-names: "myapp3"
-            resource.opentelemetry.io/service.name: APPLICATION_DISPLAYED_NAME
+            instrumentation.opentelemetry.io/python-container-names: "my-service-3"
 
 
 ## Memory limits
