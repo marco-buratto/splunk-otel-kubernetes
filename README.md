@@ -67,13 +67,13 @@ The following example instruments Java applications running in the my-service-co
     apiVersion: apps/v1
     kind: Deployment
     metadata:
-      name: my-deployment-with-multiple-containers
+      name: my-service-with-multiple-containers
     spec:
       template:
         metadata:
           annotations:
             instrumentation.opentelemetry.io/inject-java: splunk-otel/splunk-otel-collector
-            resource.opentelemetry.io/service.name: my-service-name
+            resource.opentelemetry.io/service.name: my-service-with-multiple-containers
             instrumentation.opentelemetry.io/container-names: "my-service-container-1,my-service-container-2"
         spec:
           containers:
@@ -143,13 +143,13 @@ The following example instruments Python applications running in the my-service-
     apiVersion: apps/v1
     kind: Deployment
     metadata:
-      name: my-deployment-with-multiple-containers
+      name: my-service-with-multiple-containers
     spec:
       template:
         metadata:
           annotations:
             instrumentation.opentelemetry.io/inject-python: splunk-otel/splunk-otel-collector
-            resource.opentelemetry.io/service.name: my-service-name
+            resource.opentelemetry.io/service.name: my-service-with-multiple-containers
             instrumentation.opentelemetry.io/container-names: "my-service-container-1,my-service-container-2"
         spec:
           containers:
@@ -219,13 +219,13 @@ The following example instruments Node.js applications running in the my-service
     apiVersion: apps/v1
     kind: Deployment
     metadata:
-      name: my-deployment-with-multiple-containers
+      name: my-service-with-multiple-containers
     spec:
       template:
         metadata:
           annotations:
             instrumentation.opentelemetry.io/inject-nodejs: splunk-otel/splunk-otel-collector
-            resource.opentelemetry.io/service.name: my-service-name
+            resource.opentelemetry.io/service.name: my-service-with-multiple-containers
             instrumentation.opentelemetry.io/container-names: "my-service-container-1,my-service-container-2"
         spec:
           containers:
